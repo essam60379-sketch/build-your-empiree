@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Build Your Empire</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- شاشة تسجيل الدخول -->
+  <div id="login-screen" class="screen">
+    <h1>Build Your Empire</h1>
+    <input type="text" id="email" placeholder="اسم المستخدم"><br>
+    <input type="password" id="password" placeholder="كلمة المرور"><br>
+    <button class="blue" onclick="login()">تسجيل دخول</button>
+    <button class="green" onclick="signup()">تسجيل جديد</button>
+    <button class="orange" onclick="playAsGuest()">اللعب كزائر</button>
+  </div>
+
+  <!-- شاشة اللعبة -->
+  <div id="game-screen" class="screen hidden">
+    <h2>مرحبًا، <span id="player-name"></span>!</h2>
+
+    <div id="resources">
+      الذهب: <span id="gold">0</span> |
+      الطعام: <span id="food">0</span> |
+      المانا: <span id="mana">0</span>
+      <br>
+      <progress id="gold-progress" value="50" max="500"></progress>
+      <progress id="food-progress" value="30" max="500"></progress>
+      <progress id="mana-progress" value="0" max="200"></progress>
+    </div>
+
+    <div id="army">
+      الجنود: <span id="soldiers">0</span> |
+      الفرسان: <span id="knights">0</span> |
+      السحرة: <span id="mages">0</span> |
+      المدافع: <span id="cannons">0</span> |
+      الرماة: <span id="archers">0</span> |
+      المحاربين البحريين: <span id="navy">0</span>
+    </div>
+
+    <div id="actions">
+      <button class="green" onclick="trainSoldier()">تدريب جندي (-10 ذهب, -5 طعام)</button>
+      <button class="green" onclick="trainKnight()">تدريب فارس (-20 ذهب, -10 طعام)</button>
+      <button class="green" onclick="trainMage()">تدريب ساحر (-30 ذهب, -15 طعام)</button>
+      <button class="green" onclick="trainCannon()">تدريب مدفع (-50 ذهب, -25 طعام)</button>
+      <button class="green" onclick="trainArcher()">تدريب رامٍ (-15 ذهب, -10 طعام)</button>
+      <button class="green" onclick="trainNavy()">تدريب محارب بحري (-40 ذهب, -20 طعام)</button>
+      <button class="red" onclick="attackEnemy()">هجوم على العدو</button>
+    </div>
+
+    <div id="market">
+      <h3>سوق الموارد</h3>
+      <button class="blue" onclick="buyGold()">شراء 10 ذهب (-20 طعام)</button>
+      <button class="orange" onclick="sellGold()">بيع 10 ذهب (+15 طعام)</button>
+      <button class="blue" onclick="buyMana()">شراء 20 مانا (-30 ذهب)</button>
+      <button class="orange" onclick="sellMana()">بيع 20 مانا (+25 ذهب)</button>
+    </div>
+
+    <div id="buildings">
+      <h3>المباني</h3>
+      <button class="green" onclick="upgradeBuilding('goldMine')">منجم الذهب</button>
+      <button class="green" onclick="upgradeBuilding('farm')">المزرعة</button>
+      <button class="green" onclick="upgradeBuilding('mageTower')">برج السحرة</button>
+      <button class="green" onclick="upgradeBuilding('barracks')">الثكنة</button>
+      <button class="green" onclick="upgradeBuilding('archery')">الرماية</button>
+      <button class="green" onclick="upgradeBuilding('dock')">الميناء</button>
+    </div>
+
+    <div id="heroes">
+      <h3>الأبطال</h3>
+      <button class="green" onclick="unlockHero('arthur')">فتح Arthur (100 ذهب)</button>
+      <button class="green" onclick="unlockHero('merlin')">فتح Merlin (120 ذهب)</button>
+      <button class="green" onclick="unlockHero('lancelot')">فتح Lancelot (150 ذهب)</button>
+      <button class="green" onclick="unlockHero('morgana')">فتح Morgana (180 ذهب)</button>
+    </div>
+
+    <div id="spells">
+      <h3>التعاويذ</h3>
+      <button class="blue" onclick="castFireball()">Fireball (-10 مانا)</button>
+      <button class="green" onclick="castHeal()">Heal (-8 مانا)</button>
+      <button class="orange" onclick="castBoost()">Boost (-15 مانا)</button>
+    </div>
+
+    <div id="tasks">
+      <h3>المهام اليومية والأسبوعية</h3>
+      <ul id="task-list"></ul>
+    </div>
+
+    <div id="leaderboard">
+      <h3>Leaderboard</h3>
+      <ul id="leaderboard-list"></ul>
+    </div>
+
+    <button class="blue" onclick="logout()">تسجيل خروج</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
